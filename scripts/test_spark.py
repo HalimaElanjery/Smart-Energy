@@ -5,7 +5,7 @@ spark = (
     .master("local[4]")
     .appName("test-spark")
     .config("spark.driver.memory", "6g")
-    .config("spark.local.dir", "D:/spark-temp")
+    .config("spark.local.dir", "D:\\spark-temp")
     .getOrCreate()
 )
 

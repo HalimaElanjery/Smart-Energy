@@ -10,5 +10,5 @@ $env:PYSPARK_DRIVER_PYTHON = "$ProjectRoot\.venv\Scripts\python.exe"
 $env:PYTHONPATH = $ProjectRoot
 
 Write-Host "Smart Energy actif :" -ForegroundColor Green
-java -version 2>&1 | Select-Object -First 1
+& "$env:JAVA_HOME\bin\java.exe" -version 2>&1 | ForEach-Object { Write-Host "  $_" } | Select-Object -First 1
 python --version
