@@ -1,0 +1,28 @@
+﻿# Environnement
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Données et modèles lourds (jamais sur GitHub)
+data/raw/
+data/interim/
+data/processed/
+data/samples/
+spark-temp/
+*.parquet
+*.csv
+*.zip
+models/*.pkl
+models/*.joblib
+models/*.pt
+models/*.json.gz
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Divers
+.vscode/
+*.log
