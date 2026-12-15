@@ -28,3 +28,4 @@ frontend/dist/
 *.log
 .venv-delta/
 logs/
+logs/
