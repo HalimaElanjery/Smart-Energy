@@ -40,7 +40,7 @@ uri = out.as_uri()
 print(f"{len(files)} fichiers, {len(batches)} lots -> {out}")
 
 t_start = time.time()
-spark = get_spark("bronze-ingest")
+spark = get_spark("bronze-ingest", driver_memory="4g")
 for i, batch in enumerate(batches):
     if DeltaTable.isDeltaTable(spark, uri):
         already = spark.read.format("delta").load(uri).filter(F.col("batch_id") == i).limit(1).count()
@@ -63,3 +63,6 @@ for i, batch in enumerate(batches):
 print("\nTotal lignes Bronze :", spark.read.format("delta").load(uri).count())
 print("Durée totale (s)    :", round(time.time() - t_start))
 spark.stop()
+
+
+

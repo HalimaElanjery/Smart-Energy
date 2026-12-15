@@ -25,7 +25,7 @@ args = parser.parse_args()
 files = sorted(RAW_DIR.glob("*.csv"), key=lambda p: int(p.stem.split("_")[-1]))[: args.n_files]
 uri = (PROJECT_ROOT / args.dir).as_uri()
 
-spark = get_spark("verify-bronze")
+spark = get_spark("verify-bronze", driver_memory="3g")
 bronze = spark.read.format("delta").load(uri)
 bronze.printSchema()
 
@@ -52,3 +52,4 @@ print("Texte 'Null' (kWh)  :", bronze.filter(F.trim("kwh_raw") == "Null").count(
 print("Ingestion           :", *bronze.agg(F.min("ingested_at"), F.max("ingested_at")).collect()[0])
 DeltaTable.forPath(spark, uri).history().select("version", "operation").show()
 spark.stop()
+

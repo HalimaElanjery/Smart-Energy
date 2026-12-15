@@ -17,6 +17,7 @@ def get_spark(app_name: str, driver_memory: str = "6g", cores: int = 4,
         .config("spark.local.dir", SPARK_TEMP)
         .config("spark.sql.shuffle.partitions", str(shuffle_partitions))
         .config("spark.sql.session.timeZone", "UTC")
+        .config("spark.ui.showConsoleProgress", "false")
     )
     if delta:
         from delta import configure_spark_with_delta_pip
@@ -32,3 +33,6 @@ def get_spark(app_name: str, driver_memory: str = "6g", cores: int = 4,
     spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")
     return spark
+
+
+
