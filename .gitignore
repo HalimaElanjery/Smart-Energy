@@ -26,3 +26,5 @@ frontend/dist/
 # Divers
 .vscode/
 *.log
+.venv-delta/
+logs/
