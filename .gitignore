@@ -1,9 +1,12 @@
-﻿# Environnement
+# Environnement
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+.env.airflow
+.env.airflow.postgres
+.env.airflow.runtime
 
 # Données et modèles lourds (jamais sur GitHub)
 data/raw/
@@ -28,6 +31,42 @@ frontend/dist/
 *.log
 .venv-delta/
 logs/
-logs/
-logs/
 data/
+
+# MLflow local tracking
+mlruns/
+mlflow.db
+mlruns_smoke/
+mlflow_smoke.db
+
+# Environnement dashboard
+.venv-dashboard/
+
+# Sauvegardes locales
+backups/
+
+# Modèles Spark MLlib v1
+models/spark_mllib/**
+!models/spark_mllib/
+!models/spark_mllib/**/
+!models/spark_mllib/**/metadata/part-*.txt
+!models/spark_mllib/**/data/part-*.parquet
+!models/spark_mllib/**/treesMetadata/part-*.parquet
+!models/spark_mllib/mlflow_run_spec.json
+models/spark_mllib/**/_temporary/
+models/spark_mllib/**/*.tmp
+models/spark_mllib/**/*.crc
+models/spark_mllib/**/_SUCCESS
+
+# Modèles Spark MLlib v2
+models/spark_mllib_v2/**
+!models/spark_mllib_v2/
+!models/spark_mllib_v2/**/
+!models/spark_mllib_v2/**/metadata/part-*.txt
+!models/spark_mllib_v2/**/data/part-*.parquet
+!models/spark_mllib_v2/**/treesMetadata/part-*.parquet
+!models/spark_mllib_v2/mlflow_run_spec.json
+models/spark_mllib_v2/**/_temporary/
+models/spark_mllib_v2/**/*.tmp
+models/spark_mllib_v2/**/*.crc
+models/spark_mllib_v2/**/_SUCCESS

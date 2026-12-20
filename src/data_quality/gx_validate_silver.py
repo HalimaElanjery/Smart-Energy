@@ -23,19 +23,19 @@ from src.data_engineering.spark_utils import get_spark
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
-parser.add_argument("--month", default="2013-06")
+parser.add_argument("--month", default="2013-06",
+                    help="Mois yyyy-MM a valider, ou ALL pour valider la table complete.")
 parser.add_argument("--silver-dir", default=r"data\lakehouse\silver\readings")
+parser.add_argument("--out-json", default=None)
 parser.add_argument("--inject-bad", action="store_true")
 args = parser.parse_args()
 
 t0 = time.time()
-spark = get_spark("gx-validate-silver", driver_memory="4g", shuffle_partitions=16)
-df = (
-    spark.read.format("delta").load((PROJECT_ROOT / args.silver_dir).as_uri())
-    .filter(F.col("month") == args.month)
-    .withColumn("minute", F.minute("ts"))
-    .withColumn("second", F.second("ts"))
-)
+spark = get_spark("gx-validate-silver", driver_memory="3g", shuffle_partitions=8)
+df = spark.read.format("delta").load((PROJECT_ROOT / args.silver_dir).as_uri())
+if args.month != "ALL":
+    df = df.filter(F.col("month") == args.month)
+df = df.withColumn("minute", F.minute("ts")).withColumn("second", F.second("ts"))
 if args.inject_bad:
     bad = (
         df.limit(3)
@@ -65,7 +65,9 @@ for exp in [
     gxe.ExpectColumnValuesToNotBeNull(column="kwh"),
     gxe.ExpectColumnValuesToBeBetween(column="kwh", min_value=0, max_value=15),
     gxe.ExpectCompoundColumnsToBeUnique(column_list=["lcl_id", "ts"]),
-    gxe.ExpectColumnValuesToBeInSet(column="month", value_set=[args.month]),
+    (gxe.ExpectColumnValuesToMatchRegex(column="month", regex=r"^\d{4}-\d{2}$")
+     if args.month == "ALL"
+     else gxe.ExpectColumnValuesToBeInSet(column="month", value_set=[args.month])),
 ]:
     suite.add_expectation(exp)
 suite = context.suites.add(suite)
@@ -86,8 +88,13 @@ for r in result.results:
     print(f"## {'OK  ' if r.success else 'ECHEC'}  {cfg.type}  {col}  "
           f"(anormaux : {res.get('unexpected_count')} / {res.get('element_count')})")
 
-out = PROJECT_ROOT / "reports" / "quality" / (
-    f"gx_silver_{args.month}{'_inject_bad' if args.inject_bad else ''}.json")
+out = (
+    PROJECT_ROOT / args.out_json
+    if args.out_json
+    else PROJECT_ROOT / "reports" / "quality" / (
+        f"gx_silver_{args.month}{'_inject_bad' if args.inject_bad else ''}.json"
+    )
+)
 out.write_text(json.dumps({"month": args.month, "simulation_inject_bad": args.inject_bad,
                            "success": bool(result.success), "results": rows},
                           indent=2, default=str), encoding="utf-8")

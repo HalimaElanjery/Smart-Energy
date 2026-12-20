@@ -1,4 +1,4 @@
-﻿# Volet ingestion (role 1) : Kafka (KRaft), Kafka Connect + Debezium, PostgreSQL (CDC).
+# Volet ingestion (role 1) : Kafka (KRaft), Kafka Connect + Debezium, PostgreSQL (CDC).
 # PostgreSQL sur le port 5433 : le 5432 est deja pris par un autre projet sur cette machine.
 # Les limites de memoire (mem_limit) et les tailles de tas JVM sont des valeurs de prudence, a mesurer.
 services:
@@ -21,6 +21,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
     volumes:
       - kafka_data:/var/lib/kafka/data
     mem_limit: 1g

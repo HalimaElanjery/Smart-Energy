@@ -16,10 +16,10 @@ from pathlib import Path
 from delta.tables import DeltaTable
 from pyspark.sql import functions as F
 
+from src.data_engineering.silver_transforms import clean_readings
 from src.data_engineering.spark_utils import get_spark
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-TS_FORMAT = "yyyy-MM-dd HH:mm:ss.SSSSSSS"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--bronze-dir", default=r"data\lakehouse\bronze\readings")
@@ -49,18 +49,7 @@ for k, tr in enumerate(tranches):
             print(f"## Tranche {k + 1}/{len(tranches)} ({lo} -> {hi}) deja presente, ignoree")
             continue
     t0 = time.time()
-    df = (
-        bronze.filter(cond)
-        .withColumn("kwh", F.expr("try_cast(trim(kwh_raw) AS DOUBLE)"))
-        .withColumn("ts", F.expr(f"try_to_timestamp(datetime_raw, '{TS_FORMAT}')"))
-        .filter(F.col("kwh").isNotNull() & F.col("ts").isNotNull())
-        .filter(F.minute("ts").isin(0, 30) & (F.second("ts") == 0))
-        .select("lcl_id", F.col("tariff_type").alias("tariff"), "ts", "kwh")
-        .dropDuplicates(["lcl_id", "ts"])
-        .withColumn("month", F.date_format("ts", "yyyy-MM"))
-        .withColumn("silver_processed_at", F.current_timestamp())
-        .repartition("month")
-    )
+    df = clean_readings(bronze.filter(cond)).repartition("month")
     df.write.format("delta").mode("append").partitionBy("month").save(silver_uri)
     rows = spark.read.format("delta").load(silver_uri).filter(cond).count()
     print(f"## Tranche {k + 1}/{len(tranches)} ({lo} -> {hi}) : {rows} lignes, {round(time.time() - t0)} s")
