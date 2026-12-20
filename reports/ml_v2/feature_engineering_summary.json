@@ -1,0 +1,96 @@
+{
+  "version": "v2_exact_temporal_alignment",
+  "n_households_selected": 250,
+  "sample_strategy": "deterministic_stratified_Std_ToU_active_2012-10_to_2014-02",
+  "horizon_rule": "Excluded observations where ts - 30m (lag_1) is missing so every row predicts exactly t+30m.",
+  "splits": {
+    "train": {
+      "raw_rows_before_horizon_filter": 4367926,
+      "excluded_invalid_30m_horizon": 570,
+      "rows": 4367356,
+      "households": 250,
+      "min_ts_utc": "2012-10-01 00:00:00",
+      "max_ts_utc": "2013-09-30 23:30:00",
+      "mean_kwh": 0.20473467997360412,
+      "std_kwh": 0.2686749231510421,
+      "tariffs": {
+        "ToU": {
+          "rows": 891980,
+          "households": 51
+        },
+        "Std": {
+          "rows": 3475376,
+          "households": 199
+        }
+      },
+      "missing_timestamp_nulls": {
+        "lag_1": 0,
+        "lag_2": 564,
+        "lag_48": 5369,
+        "lag_336": 13528,
+        "rolling_mean_4": 0,
+        "rolling_mean_48": 0,
+        "household_past_mean_kwh": 0
+      }
+    },
+    "validation": {
+      "raw_rows_before_horizon_filter": 730405,
+      "excluded_invalid_30m_horizon": 125,
+      "rows": 730280,
+      "households": 250,
+      "min_ts_utc": "2013-10-01 00:00:00",
+      "max_ts_utc": "2013-11-30 23:30:00",
+      "mean_kwh": 0.2013232869537711,
+      "std_kwh": 0.2556293069946025,
+      "tariffs": {
+        "ToU": {
+          "rows": 148772,
+          "households": 51
+        },
+        "Std": {
+          "rows": 581508,
+          "households": 199
+        }
+      },
+      "missing_timestamp_nulls": {
+        "lag_1": 0,
+        "lag_2": 124,
+        "lag_48": 1224,
+        "lag_336": 1485,
+        "rolling_mean_4": 0,
+        "rolling_mean_48": 0,
+        "household_past_mean_kwh": 0
+      }
+    },
+    "test": {
+      "raw_rows_before_horizon_filter": 1063160,
+      "excluded_invalid_30m_horizon": 178,
+      "rows": 1062982,
+      "households": 250,
+      "min_ts_utc": "2013-12-01 00:00:00",
+      "max_ts_utc": "2014-02-28 00:00:00",
+      "mean_kwh": 0.22773723167673587,
+      "std_kwh": 0.29910298436838373,
+      "tariffs": {
+        "ToU": {
+          "rows": 217513,
+          "households": 51
+        },
+        "Std": {
+          "rows": 845469,
+          "households": 199
+        }
+      },
+      "missing_timestamp_nulls": {
+        "lag_1": 0,
+        "lag_2": 177,
+        "lag_48": 2312,
+        "lag_336": 2416,
+        "rolling_mean_4": 0,
+        "rolling_mean_48": 0,
+        "household_past_mean_kwh": 0
+      }
+    }
+  },
+  "duration_sec": 325.9
+}

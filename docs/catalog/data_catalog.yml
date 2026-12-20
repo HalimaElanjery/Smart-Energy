@@ -1,0 +1,828 @@
+# Catalogue des tables Delta Smart Energy
+catalog_version: 1
+owner_status: "À désigner"
+tables:
+  - path: "data/lakehouse/bronze/readings"
+    layer: "bronze"
+    source: "CSV historique"
+    description: "Relevés bruts historiques"
+    granularity: "Une ligne CSV"
+    key: "Identifiant de foyer et horodatage brut, doublons possibles"
+    frequency: "Chargement Batch à la demande"
+    quality: "Conservation des valeurs brutes, contrôle en Silver"
+    sensitivity: "Potentiellement personnelle"
+    owner: "À désigner"
+    usage: "Normalisation Silver"
+    delta_version_observed: 16
+    partition_columns: []
+    columns:
+      - name: "lcl_id"
+        type: "string"
+        nullable: true
+        description: "Identifiant pseudonymisé du foyer"
+      - name: "tariff_type"
+        type: "string"
+        nullable: true
+        description: "Tarif brut"
+      - name: "datetime_raw"
+        type: "string"
+        nullable: true
+        description: "Horodatage brut"
+      - name: "kwh_raw"
+        type: "string"
+        nullable: true
+        description: "Consommation brute"
+      - name: "source_file"
+        type: "string"
+        nullable: true
+        description: "Fichier d’origine"
+      - name: "source_system"
+        type: "string"
+        nullable: true
+        description: "Origine technique"
+      - name: "batch_id"
+        type: "integer"
+        nullable: true
+        description: "Identifiant de lot"
+      - name: "ingested_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage d’ingestion"
+  - path: "data/lakehouse/bronze/readings_stream"
+    layer: "bronze"
+    source: "REPLAY_SIMULATION"
+    description: "Messages du rejeu historique"
+    granularity: "Un message Kafka"
+    key: "kafka_partition + kafka_offset dans le sujet"
+    frequency: "Rejeu historique à la demande"
+    quality: "Traçabilité du message et de sa position"
+    sensitivity: "Potentiellement personnelle"
+    owner: "À désigner"
+    usage: "Normalisation Silver"
+    delta_version_observed: 4
+    partition_columns: []
+    columns:
+      - name: "lcl_id"
+        type: "string"
+        nullable: true
+        description: "Identifiant pseudonymisé du foyer"
+      - name: "tariff_type"
+        type: "string"
+        nullable: true
+        description: "Tarif brut"
+      - name: "datetime_raw"
+        type: "string"
+        nullable: true
+        description: "Horodatage brut"
+      - name: "kwh_raw"
+        type: "string"
+        nullable: true
+        description: "Consommation brute"
+      - name: "raw_value"
+        type: "string"
+        nullable: true
+        description: "Message brut"
+      - name: "kafka_topic"
+        type: "string"
+        nullable: true
+        description: "Sujet Kafka"
+      - name: "kafka_partition"
+        type: "integer"
+        nullable: true
+        description: "Partition Kafka"
+      - name: "kafka_offset"
+        type: "long"
+        nullable: true
+        description: "Position dans la partition"
+      - name: "kafka_timestamp"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage du message"
+      - name: "source_system"
+        type: "string"
+        nullable: true
+        description: "Origine technique"
+      - name: "ingested_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage d’ingestion"
+  - path: "data/lakehouse/silver/readings"
+    layer: "silver"
+    source: "Batch historique"
+    description: "Mesures normalisées historiques"
+    granularity: "Un foyer et un horodatage"
+    key: "lcl_id + ts"
+    frequency: "Traitement Batch à la demande"
+    quality: "Validité des mesures, unicité des clés, tarifs"
+    sensitivity: "Potentiellement personnelle"
+    owner: "À désigner"
+    usage: "Agrégations Gold et ML Batch"
+    delta_version_observed: 22
+    partition_columns: ["month"]
+    columns:
+      - name: "lcl_id"
+        type: "string"
+        nullable: true
+        description: "Identifiant pseudonymisé du foyer"
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "ts"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de mesure"
+      - name: "kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie mesurée en kWh"
+      - name: "month"
+        type: "string"
+        nullable: true
+        description: "Mois civil au format AAAA-MM"
+      - name: "silver_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de traitement Silver"
+  - path: "data/lakehouse/silver/readings_stream"
+    layer: "silver"
+    source: "REPLAY_SIMULATION"
+    description: "Mesures normalisées du rejeu"
+    granularity: "Un foyer et un horodatage"
+    key: "lcl_id + ts"
+    frequency: "Exécution du rejeu simulé"
+    quality: "Validité, déduplication et réconciliation"
+    sensitivity: "Potentiellement personnelle"
+    owner: "À désigner"
+    usage: "Agrégations Gold du rejeu"
+    delta_version_observed: 4
+    partition_columns: ["month"]
+    columns:
+      - name: "lcl_id"
+        type: "string"
+        nullable: true
+        description: "Identifiant pseudonymisé du foyer"
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "ts"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de mesure"
+      - name: "kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie mesurée en kWh"
+      - name: "source_system"
+        type: "string"
+        nullable: true
+        description: "Origine technique"
+      - name: "kafka_partition"
+        type: "integer"
+        nullable: true
+        description: "Partition Kafka"
+      - name: "kafka_offset"
+        type: "long"
+        nullable: true
+        description: "Position dans la partition"
+      - name: "ingested_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage d’ingestion"
+      - name: "month"
+        type: "string"
+        nullable: true
+        description: "Mois civil au format AAAA-MM"
+      - name: "silver_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de traitement Silver"
+  - path: "data/lakehouse/gold/batch/daily_consumption"
+    layer: "gold"
+    source: "Batch historique"
+    description: "Consommation quotidienne"
+    granularity: "Un jour"
+    key: "reading_date"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Dates uniques et mesures positives"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "reading_date"
+        type: "date"
+        nullable: true
+        description: "Date de mesure"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "n_distinct_slots"
+        type: "integer"
+        nullable: true
+        description: "Nombre de créneaux distincts"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "avg_kwh_per_household"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par foyer en kWh"
+      - name: "is_partial_period"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de période incomplète"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/batch/monthly_consumption"
+    layer: "gold"
+    source: "Batch historique"
+    description: "Consommation mensuelle"
+    granularity: "Un mois"
+    key: "month"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Mois uniques et couverture partielle"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "month"
+        type: "string"
+        nullable: true
+        description: "Mois civil au format AAAA-MM"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "n_days_present"
+        type: "integer"
+        nullable: true
+        description: "Nombre de jours présents"
+      - name: "n_distinct_slots"
+        type: "integer"
+        nullable: true
+        description: "Nombre de créneaux distincts"
+      - name: "expected_days_in_month"
+        type: "integer"
+        nullable: true
+        description: "Nombre de jours attendus"
+      - name: "expected_slots_in_month"
+        type: "integer"
+        nullable: true
+        description: "Nombre de créneaux attendus"
+      - name: "is_partial_period"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de période incomplète"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "avg_kwh_per_household"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par foyer en kWh"
+      - name: "prev_month_total_kwh"
+        type: "double"
+        nullable: true
+        description: "Total du mois précédent en kWh"
+      - name: "mom_pct_change"
+        type: "double"
+        nullable: true
+        description: "Variation mensuelle en pourcentage"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/batch/household_consumption"
+    layer: "gold"
+    source: "Batch historique"
+    description: "Profil de consommation par foyer"
+    granularity: "Un foyer et un tarif"
+    key: "lcl_id + tariff"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Clés uniques, complétude et valeurs plausibles"
+    sensitivity: "Potentiellement personnelle"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "lcl_id"
+        type: "string"
+        nullable: true
+        description: "Identifiant pseudonymisé du foyer"
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "max_kwh"
+        type: "double"
+        nullable: true
+        description: "Maximum observé en kWh"
+      - name: "first_ts"
+        type: "timestamp"
+        nullable: true
+        description: "Premier horodatage observé"
+      - name: "last_ts"
+        type: "timestamp"
+        nullable: true
+        description: "Dernier horodatage observé"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "expected_slots"
+        type: "long"
+        nullable: true
+        description: "Créneaux attendus"
+      - name: "completeness_pct"
+        type: "double"
+        nullable: true
+        description: "Complétude en pourcentage"
+      - name: "is_partial_period"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de période incomplète"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/batch/tariff_analysis"
+    layer: "gold"
+    source: "Batch historique"
+    description: "Comparaison des tarifs"
+    granularity: "Un tarif"
+    key: "tariff"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Tarifs autorisés et agrégats cohérents"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "max_kwh"
+        type: "double"
+        nullable: true
+        description: "Maximum observé en kWh"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "avg_kwh_per_household"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par foyer en kWh"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/batch/hourly_peak_indicators"
+    layer: "gold"
+    source: "Batch historique"
+    description: "Profil des pointes par heure locale"
+    granularity: "Heure, jour de semaine et tarif"
+    key: "hour_london + day_of_week_london + tariff"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Heures, pourcentages et clés contrôlés"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "hour_london"
+        type: "integer"
+        nullable: true
+        description: "Heure locale de Londres"
+      - name: "day_of_week_london"
+        type: "integer"
+        nullable: true
+        description: "Jour de semaine local selon Spark"
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "max_kwh"
+        type: "double"
+        nullable: true
+        description: "Maximum observé en kWh"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "is_weekend"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de week-end"
+      - name: "is_peak_window"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de plage de pointe"
+      - name: "share_of_tariff_kwh_pct"
+        type: "double"
+        nullable: true
+        description: "Part de consommation du tarif en pourcentage"
+      - name: "peak_kwh_share_in_tariff_pct"
+        type: "double"
+        nullable: true
+        description: "Part de pointe dans le tarif en pourcentage"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/stream/daily_consumption"
+    layer: "gold"
+    source: "REPLAY_SIMULATION"
+    description: "Consommation quotidienne"
+    granularity: "Un jour"
+    key: "reading_date"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Dates uniques et mesures positives"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "reading_date"
+        type: "date"
+        nullable: true
+        description: "Date de mesure"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "n_distinct_slots"
+        type: "integer"
+        nullable: true
+        description: "Nombre de créneaux distincts"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "avg_kwh_per_household"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par foyer en kWh"
+      - name: "is_partial_period"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de période incomplète"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/stream/monthly_consumption"
+    layer: "gold"
+    source: "REPLAY_SIMULATION"
+    description: "Consommation mensuelle"
+    granularity: "Un mois"
+    key: "month"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Mois uniques et couverture partielle"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "month"
+        type: "string"
+        nullable: true
+        description: "Mois civil au format AAAA-MM"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "n_days_present"
+        type: "integer"
+        nullable: true
+        description: "Nombre de jours présents"
+      - name: "n_distinct_slots"
+        type: "integer"
+        nullable: true
+        description: "Nombre de créneaux distincts"
+      - name: "expected_days_in_month"
+        type: "integer"
+        nullable: true
+        description: "Nombre de jours attendus"
+      - name: "expected_slots_in_month"
+        type: "integer"
+        nullable: true
+        description: "Nombre de créneaux attendus"
+      - name: "is_partial_period"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de période incomplète"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "avg_kwh_per_household"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par foyer en kWh"
+      - name: "prev_month_total_kwh"
+        type: "double"
+        nullable: true
+        description: "Total du mois précédent en kWh"
+      - name: "mom_pct_change"
+        type: "double"
+        nullable: true
+        description: "Variation mensuelle en pourcentage"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/stream/household_consumption"
+    layer: "gold"
+    source: "REPLAY_SIMULATION"
+    description: "Profil de consommation par foyer"
+    granularity: "Un foyer et un tarif"
+    key: "lcl_id + tariff"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Clés uniques, complétude et valeurs plausibles"
+    sensitivity: "Potentiellement personnelle"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "lcl_id"
+        type: "string"
+        nullable: true
+        description: "Identifiant pseudonymisé du foyer"
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "max_kwh"
+        type: "double"
+        nullable: true
+        description: "Maximum observé en kWh"
+      - name: "first_ts"
+        type: "timestamp"
+        nullable: true
+        description: "Premier horodatage observé"
+      - name: "last_ts"
+        type: "timestamp"
+        nullable: true
+        description: "Dernier horodatage observé"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "expected_slots"
+        type: "long"
+        nullable: true
+        description: "Créneaux attendus"
+      - name: "completeness_pct"
+        type: "double"
+        nullable: true
+        description: "Complétude en pourcentage"
+      - name: "is_partial_period"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de période incomplète"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/stream/tariff_analysis"
+    layer: "gold"
+    source: "REPLAY_SIMULATION"
+    description: "Comparaison des tarifs"
+    granularity: "Un tarif"
+    key: "tariff"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Tarifs autorisés et agrégats cohérents"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "max_kwh"
+        type: "double"
+        nullable: true
+        description: "Maximum observé en kWh"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "avg_kwh_per_household"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par foyer en kWh"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"
+  - path: "data/lakehouse/gold/stream/hourly_peak_indicators"
+    layer: "gold"
+    source: "REPLAY_SIMULATION"
+    description: "Profil des pointes par heure locale"
+    granularity: "Heure, jour de semaine et tarif"
+    key: "hour_london + day_of_week_london + tariff"
+    frequency: "Agrégation Gold à la demande"
+    quality: "Heures, pourcentages et clés contrôlés"
+    sensitivity: "Agrégée"
+    owner: "À désigner"
+    usage: "Dashboard et API"
+    delta_version_observed: 1
+    partition_columns: []
+    columns:
+      - name: "hour_london"
+        type: "integer"
+        nullable: true
+        description: "Heure locale de Londres"
+      - name: "day_of_week_london"
+        type: "integer"
+        nullable: true
+        description: "Jour de semaine local selon Spark"
+      - name: "tariff"
+        type: "string"
+        nullable: true
+        description: "Tarif Std ou ToU"
+      - name: "n_households"
+        type: "long"
+        nullable: true
+        description: "Nombre de foyers distincts"
+      - name: "n_measures"
+        type: "long"
+        nullable: true
+        description: "Nombre de mesures"
+      - name: "total_kwh"
+        type: "double"
+        nullable: true
+        description: "Énergie cumulée en kWh"
+      - name: "max_kwh"
+        type: "double"
+        nullable: true
+        description: "Maximum observé en kWh"
+      - name: "avg_kwh_per_measure"
+        type: "double"
+        nullable: true
+        description: "Énergie moyenne par mesure en kWh"
+      - name: "is_weekend"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de week-end"
+      - name: "is_peak_window"
+        type: "boolean"
+        nullable: true
+        description: "Indicateur de plage de pointe"
+      - name: "share_of_tariff_kwh_pct"
+        type: "double"
+        nullable: true
+        description: "Part de consommation du tarif en pourcentage"
+      - name: "peak_kwh_share_in_tariff_pct"
+        type: "double"
+        nullable: true
+        description: "Part de pointe dans le tarif en pourcentage"
+      - name: "data_source"
+        type: "string"
+        nullable: true
+        description: "Voie de calcul"
+      - name: "gold_processed_at"
+        type: "timestamp"
+        nullable: true
+        description: "Horodatage de calcul Gold"

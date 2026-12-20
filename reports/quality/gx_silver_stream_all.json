@@ -1,0 +1,87 @@
+{
+  "month": "ALL",
+  "simulation_inject_bad": false,
+  "success": true,
+  "results": [
+    {
+      "expectation": "expect_table_row_count_to_be_between",
+      "column": null,
+      "success": true,
+      "unexpected_count": null,
+      "element_count": null
+    },
+    {
+      "expectation": "expect_compound_columns_to_be_unique",
+      "column": [
+        "lcl_id",
+        "ts"
+      ],
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "lcl_id",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_match_regex",
+      "column": "lcl_id",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "tariff",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "ts",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "minute",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "second",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "kwh",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_be_between",
+      "column": "kwh",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    },
+    {
+      "expectation": "expect_column_values_to_match_regex",
+      "column": "month",
+      "success": true,
+      "unexpected_count": 0,
+      "element_count": 483614
+    }
+  ]
+}

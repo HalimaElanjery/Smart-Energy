@@ -1,0 +1,403 @@
+{
+  "experiment_name": "smart-energy-kwh-t30m",
+  "trained_at_utc": "2026-12-17T23:17:50Z",
+  "data_version": "silver_readings_v22_sample_250hh",
+  "train_rows": 4367926,
+  "periods": {
+    "train": "2012-10-01 00:00:00 -> 2013-09-30 23:30:00",
+    "validation": "2013-10-01 00:00:00 -> 2013-11-30 23:30:00",
+    "test": "2013-12-01 00:00:00 -> 2014-02-28 00:00:00"
+  },
+  "models": {
+    "linear_regression": {
+      "path": "models\\spark_mllib\\linear_regression",
+      "train_duration_sec": 93.8,
+      "params": {
+        "maxIter": 50,
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "standardScaler": true
+      },
+      "intercept": 0.20473580481683928,
+      "coefficients": {
+        "lag_1_imp": 0.12141083900660751,
+        "lag_2_imp": 0.0010705291474575,
+        "lag_48_imp": 0.03465022957013497,
+        "lag_336_imp": 0.033888773671251364,
+        "rolling_mean_4_imp": 0.028701677908559767,
+        "rolling_mean_48_imp": 0.022104330920620516,
+        "household_past_mean_kwh_imp": 0.004655229194748214,
+        "prev_ts_diff_min_imp": 3.9519265704272677e-05,
+        "hour_london": -0.000993934149077537,
+        "slot_london": -0.00046001554241634814,
+        "day_of_week_london": 0.0011321801718727497,
+        "month_num": 0.0003808690402840904,
+        "is_weekend": 0.00016719236900623657,
+        "tariff_ohe_Std": 2.935269216296002e-05,
+        "tariff_ohe_ToU": -2.9352692162959875e-05,
+        "tariff_ohe___unknown": 0.0,
+        "period_ohe_evening": 0.004832362037704866,
+        "period_ohe_afternoon": 0.0028577760396879797,
+        "period_ohe_night": -0.008742531575305976,
+        "period_ohe_morning": 0.0010520862252770477,
+        "period_ohe___unknown": 0.0
+      }
+    },
+    "random_forest": {
+      "path": "models\\spark_mllib\\random_forest",
+      "train_duration_sec": 214.1,
+      "params": {
+        "numTrees": 30,
+        "maxDepth": 8,
+        "maxBins": 64,
+        "minInstancesPerNode": 20,
+        "subsamplingRate": 0.5,
+        "seed": 42
+      },
+      "feature_importances": [
+        {
+          "feature": "lag_1_imp",
+          "importance": 0.37374205105566655
+        },
+        {
+          "feature": "rolling_mean_4_imp",
+          "importance": 0.23561472987839419
+        },
+        {
+          "feature": "lag_48_imp",
+          "importance": 0.11671888248790749
+        },
+        {
+          "feature": "rolling_mean_48_imp",
+          "importance": 0.09205174228262779
+        },
+        {
+          "feature": "lag_2_imp",
+          "importance": 0.08648756164185917
+        },
+        {
+          "feature": "lag_336_imp",
+          "importance": 0.06563238462930775
+        },
+        {
+          "feature": "household_past_mean_kwh_imp",
+          "importance": 0.01925202198669963
+        },
+        {
+          "feature": "slot_london",
+          "importance": 0.004768063263297237
+        },
+        {
+          "feature": "hour_london",
+          "importance": 0.0034112732857983982
+        },
+        {
+          "feature": "period_ohe_night",
+          "importance": 0.0014929386192963463
+        },
+        {
+          "feature": "period_ohe_evening",
+          "importance": 0.00019750233134593507
+        },
+        {
+          "feature": "month_num",
+          "importance": 0.00016820253755333214
+        },
+        {
+          "feature": "period_ohe_afternoon",
+          "importance": 0.00013952868583986538
+        },
+        {
+          "feature": "tariff_ohe_ToU",
+          "importance": 0.00011218684704535776
+        },
+        {
+          "feature": "period_ohe_morning",
+          "importance": 0.0001013063728866955
+        },
+        {
+          "feature": "tariff_ohe_Std",
+          "importance": 6.988697833594592e-05
+        },
+        {
+          "feature": "day_of_week_london",
+          "importance": 3.754966160475552e-05
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 2.18745453350576e-06
+        },
+        {
+          "feature": "prev_ts_diff_min_imp",
+          "importance": 0.0
+        },
+        {
+          "feature": "tariff_ohe___unknown",
+          "importance": 0.0
+        },
+        {
+          "feature": "period_ohe___unknown",
+          "importance": 0.0
+        }
+      ]
+    },
+    "gbt": {
+      "path": "models\\spark_mllib\\gbt",
+      "train_duration_sec": 388.0,
+      "params": {
+        "maxIter": 25,
+        "maxDepth": 6,
+        "maxBins": 64,
+        "stepSize": 0.1,
+        "subsamplingRate": 0.5,
+        "seed": 42
+      },
+      "feature_importances": [
+        {
+          "feature": "lag_1_imp",
+          "importance": 0.6896900633472727
+        },
+        {
+          "feature": "lag_48_imp",
+          "importance": 0.06048736659290633
+        },
+        {
+          "feature": "rolling_mean_48_imp",
+          "importance": 0.05376004368235705
+        },
+        {
+          "feature": "lag_336_imp",
+          "importance": 0.0478138064781852
+        },
+        {
+          "feature": "slot_london",
+          "importance": 0.039320400089453596
+        },
+        {
+          "feature": "hour_london",
+          "importance": 0.02845498067013512
+        },
+        {
+          "feature": "household_past_mean_kwh_imp",
+          "importance": 0.022489951615029664
+        },
+        {
+          "feature": "lag_2_imp",
+          "importance": 0.02221463257695663
+        },
+        {
+          "feature": "rolling_mean_4_imp",
+          "importance": 0.02138079391030195
+        },
+        {
+          "feature": "month_num",
+          "importance": 0.006428420812939183
+        },
+        {
+          "feature": "tariff_ohe_Std",
+          "importance": 0.0030455019110705076
+        },
+        {
+          "feature": "period_ohe_morning",
+          "importance": 0.00223383277976915
+        },
+        {
+          "feature": "day_of_week_london",
+          "importance": 0.001693156925545156
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 0.0006085063407711231
+        },
+        {
+          "feature": "period_ohe_evening",
+          "importance": 0.00019189713591375205
+        },
+        {
+          "feature": "period_ohe_afternoon",
+          "importance": 0.00018245792202303658
+        },
+        {
+          "feature": "period_ohe_night",
+          "importance": 4.187209369961724e-06
+        },
+        {
+          "feature": "prev_ts_diff_min_imp",
+          "importance": 0.0
+        },
+        {
+          "feature": "tariff_ohe_ToU",
+          "importance": 0.0
+        },
+        {
+          "feature": "tariff_ohe___unknown",
+          "importance": 0.0
+        },
+        {
+          "feature": "period_ohe___unknown",
+          "importance": 0.0
+        }
+      ]
+    }
+  },
+  "feature_names": [
+    "lag_1_imp",
+    "lag_2_imp",
+    "lag_48_imp",
+    "lag_336_imp",
+    "rolling_mean_4_imp",
+    "rolling_mean_48_imp",
+    "household_past_mean_kwh_imp",
+    "prev_ts_diff_min_imp",
+    "hour_london",
+    "slot_london",
+    "day_of_week_london",
+    "month_num",
+    "is_weekend",
+    "tariff_ohe_Std",
+    "tariff_ohe_ToU",
+    "tariff_ohe___unknown",
+    "period_ohe_evening",
+    "period_ohe_afternoon",
+    "period_ohe_night",
+    "period_ohe_morning",
+    "period_ohe___unknown"
+  ],
+  "total_train_duration_sec": 759.5,
+  "metrics": {
+    "baseline_lag1": {
+      "train": {
+        "rows": 4367902,
+        "rmse": 0.18281863925889524,
+        "mae": 0.07975824595057711,
+        "r2": 0.5370078527397331,
+        "wape": 0.38956730907179693
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.1788786869044928,
+        "mae": 0.07886390563730288,
+        "r2": 0.5103097621864356,
+        "wape": 0.3917425486818389
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.19733484844854127,
+        "mae": 0.08559797865535343,
+        "r2": 0.5647511918057619,
+        "wape": 0.37585943169578656
+      }
+    },
+    "baseline_lag48": {
+      "train": {
+        "rows": 4366774,
+        "rmse": 0.24497705755085594,
+        "mae": 0.11515271318847378,
+        "r2": 0.16871800244461232,
+        "wape": 0.5624477858537735
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.24274132753271344,
+        "mae": 0.11576802184502445,
+        "r2": 0.09823848788218126,
+        "wape": 0.5750572402791753
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.2718258706761798,
+        "mae": 0.1284127995863448,
+        "r2": 0.17413018505465938,
+        "wape": 0.5638586638747679
+      }
+    },
+    "linear_regression": {
+      "train": {
+        "rows": 4367926,
+        "rmse": 0.15936130488532987,
+        "mae": 0.07786796103653401,
+        "r2": 0.648198639168243,
+        "wape": 0.38033387030761506,
+        "rmse_clipped_nonneg": 0.1593595929215721,
+        "mae_clipped_nonneg": 0.07784752611376915
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.15630690565155947,
+        "mae": 0.07684869424134674,
+        "r2": 0.6260955954772798,
+        "wape": 0.3817323413251907,
+        "rmse_clipped_nonneg": 0.15630557187592853,
+        "mae_clipped_nonneg": 0.07683456435663426
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.17348533066352798,
+        "mae": 0.08482471731786116,
+        "r2": 0.6636003509621813,
+        "wape": 0.3724640528395594,
+        "rmse_clipped_nonneg": 0.17348290373052663,
+        "mae_clipped_nonneg": 0.08479046986468361
+      }
+    },
+    "random_forest": {
+      "train": {
+        "rows": 4367926,
+        "rmse": 0.15721093065119943,
+        "mae": 0.07463548143467597,
+        "r2": 0.6576287898319356,
+        "wape": 0.36454532953552177,
+        "rmse_clipped_nonneg": 0.15721093065119943,
+        "mae_clipped_nonneg": 0.07463548143467597
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.1543464043502565,
+        "mae": 0.07379066806171122,
+        "r2": 0.6354162705889019,
+        "wape": 0.36654213536385205,
+        "rmse_clipped_nonneg": 0.1543464043502565,
+        "mae_clipped_nonneg": 0.07379066806171122
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.1716123195915692,
+        "mae": 0.08104402871993895,
+        "r2": 0.6708249269694309,
+        "wape": 0.35586310629670653,
+        "rmse_clipped_nonneg": 0.1716123195915692,
+        "mae_clipped_nonneg": 0.08104402871993895
+      }
+    },
+    "gbt": {
+      "train": {
+        "rows": 4367926,
+        "rmse": 0.1561775132592121,
+        "mae": 0.07482011672873626,
+        "r2": 0.6621151124890676,
+        "wape": 0.3654471517362134,
+        "rmse_clipped_nonneg": 0.1561772177573465,
+        "mae_clipped_nonneg": 0.07481938679901705
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.15365942661181198,
+        "mae": 0.07417921553488577,
+        "r2": 0.6386544868713218,
+        "wape": 0.36847217644151953,
+        "rmse_clipped_nonneg": 0.1536594158851421,
+        "mae_clipped_nonneg": 0.07417919493350715
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.16999937337585316,
+        "mae": 0.08117079027218292,
+        "r2": 0.6769835359538217,
+        "wape": 0.3564197143584358,
+        "rmse_clipped_nonneg": 0.16999917574266615,
+        "mae_clipped_nonneg": 0.08117002315147923
+      }
+    }
+  },
+  "best_model_on_validation": "gbt"
+}

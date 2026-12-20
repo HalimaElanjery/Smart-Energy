@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.OneHotEncoderModel","timestamp":1797553178135,"sparkVersion":"4.2.0","uid":"OneHotEncoder_e9928be9293d","paramMap":{"handleInvalid":"keep","inputCols":["tariff_idx","period_idx"],"outputCols":["tariff_ohe","period_ohe"]},"defaultParamMap":{"dropLast":true,"handleInvalid":"error","outputCol":"OneHotEncoder_e9928be9293d__output"}}

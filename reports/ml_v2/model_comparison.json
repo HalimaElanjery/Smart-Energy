@@ -1,0 +1,406 @@
+{
+  "version": "v2_exact_temporal_alignment",
+  "evaluated_at_utc": "2026-12-18T00:44:09Z",
+  "duration_sec": 502.6,
+  "dataset": {
+    "n_households_selected": 250,
+    "sample_strategy": "deterministic_stratified_Std_ToU_active_2012-10_to_2014-02",
+    "periods": {
+      "train": "2012-10-01 00:00:00 -> 2013-09-30 23:30:00",
+      "validation": "2013-10-01 00:00:00 -> 2013-11-30 23:30:00",
+      "test": "2013-12-01 00:00:00 -> 2014-02-28 00:00:00"
+    },
+    "splits": {
+      "train": {
+        "raw_rows_before_horizon_filter": 4367926,
+        "excluded_invalid_30m_horizon": 570,
+        "rows": 4367356,
+        "households": 250,
+        "min_ts_utc": "2012-10-01 00:00:00",
+        "max_ts_utc": "2013-09-30 23:30:00",
+        "mean_kwh": 0.20473467997360412,
+        "std_kwh": 0.2686749231510421,
+        "tariffs": {
+          "ToU": {
+            "rows": 891980,
+            "households": 51
+          },
+          "Std": {
+            "rows": 3475376,
+            "households": 199
+          }
+        },
+        "missing_timestamp_nulls": {
+          "lag_1": 0,
+          "lag_2": 564,
+          "lag_48": 5369,
+          "lag_336": 13528,
+          "rolling_mean_4": 0,
+          "rolling_mean_48": 0,
+          "household_past_mean_kwh": 0
+        }
+      },
+      "validation": {
+        "raw_rows_before_horizon_filter": 730405,
+        "excluded_invalid_30m_horizon": 125,
+        "rows": 730280,
+        "households": 250,
+        "min_ts_utc": "2013-10-01 00:00:00",
+        "max_ts_utc": "2013-11-30 23:30:00",
+        "mean_kwh": 0.2013232869537711,
+        "std_kwh": 0.2556293069946025,
+        "tariffs": {
+          "ToU": {
+            "rows": 148772,
+            "households": 51
+          },
+          "Std": {
+            "rows": 581508,
+            "households": 199
+          }
+        },
+        "missing_timestamp_nulls": {
+          "lag_1": 0,
+          "lag_2": 124,
+          "lag_48": 1224,
+          "lag_336": 1485,
+          "rolling_mean_4": 0,
+          "rolling_mean_48": 0,
+          "household_past_mean_kwh": 0
+        }
+      },
+      "test": {
+        "raw_rows_before_horizon_filter": 1063160,
+        "excluded_invalid_30m_horizon": 178,
+        "rows": 1062982,
+        "households": 250,
+        "min_ts_utc": "2013-12-01 00:00:00",
+        "max_ts_utc": "2014-02-28 00:00:00",
+        "mean_kwh": 0.22773723167673587,
+        "std_kwh": 0.29910298436838373,
+        "tariffs": {
+          "ToU": {
+            "rows": 217513,
+            "households": 51
+          },
+          "Std": {
+            "rows": 845469,
+            "households": 199
+          }
+        },
+        "missing_timestamp_nulls": {
+          "lag_1": 0,
+          "lag_2": 177,
+          "lag_48": 2312,
+          "lag_336": 2416,
+          "rolling_mean_4": 0,
+          "rolling_mean_48": 0,
+          "household_past_mean_kwh": 0
+        }
+      }
+    }
+  },
+  "temporal_alignment_audit": {
+    "total_rows_checked": 6160618,
+    "lag_1_exact_30m_mismatches": 0,
+    "lag_2_exact_1h_mismatches": 0,
+    "lag_48_exact_24h_mismatches": 0,
+    "lag_336_exact_7d_mismatches": 0,
+    "temporal_alignment_ok": true
+  },
+  "pipelines_reload_ok": {
+    "linear_regression": true,
+    "random_forest": true,
+    "gbt": true
+  },
+  "best_model_on_validation": "gbt",
+  "metrics": {
+    "baseline_lag1": {
+      "train": {
+        "rows": 4367356,
+        "rmse": 0.18281330830730133,
+        "mae": 0.07975557225110978,
+        "r2": 0.5370208334549,
+        "wape": 0.38955575216368593
+      },
+      "validation": {
+        "rows": 730280,
+        "rmse": 0.17887236747233198,
+        "mae": 0.07886049460058664,
+        "r2": 0.5103724801226088,
+        "wape": 0.39171074441424797
+      },
+      "test": {
+        "rows": 1062982,
+        "rmse": 0.19729790772769976,
+        "mae": 0.08558817927991778,
+        "r2": 0.5648851802082152,
+        "wape": 0.375819880876603
+      }
+    },
+    "baseline_lag48": {
+      "train": {
+        "rows": 4361987,
+        "rmse": 0.24492352780156976,
+        "mae": 0.11511334604658024,
+        "r2": 0.16925236559797152,
+        "wape": 0.5621819034946055
+      },
+      "validation": {
+        "rows": 729056,
+        "rmse": 0.24277764341819863,
+        "mae": 0.11575480620969555,
+        "r2": 0.09864264755188323,
+        "wape": 0.5748706790535771
+      },
+      "test": {
+        "rows": 1060670,
+        "rmse": 0.27157082748440575,
+        "mae": 0.1282802888814791,
+        "r2": 0.17549231248085395,
+        "wape": 0.563290520845695
+      }
+    },
+    "linear_regression": {
+      "train": {
+        "rows": 4367356,
+        "rmse": 0.1592538468469527,
+        "mae": 0.07780538760905419,
+        "r2": 0.6486615376910951,
+        "wape": 0.3800303281255748
+      },
+      "validation": {
+        "rows": 730280,
+        "rmse": 0.15619604362231052,
+        "mae": 0.07678147196256864,
+        "r2": 0.6266472386572344,
+        "wape": 0.381383957734596
+      },
+      "test": {
+        "rows": 1062982,
+        "rmse": 0.173197150434818,
+        "mae": 0.08469527545284568,
+        "r2": 0.6646947134482208,
+        "wape": 0.3718991173699158
+      }
+    },
+    "random_forest": {
+      "train": {
+        "rows": 4367356,
+        "rmse": 0.1566100395716501,
+        "mae": 0.07434592909161733,
+        "r2": 0.660229999063914,
+        "wape": 0.3631330515240589
+      },
+      "validation": {
+        "rows": 730280,
+        "rmse": 0.15377899057110928,
+        "mae": 0.07351614172602737,
+        "r2": 0.6381127178009902,
+        "wape": 0.36516462073712785
+      },
+      "test": {
+        "rows": 1062982,
+        "rmse": 0.17084805029297756,
+        "mae": 0.08071788823156988,
+        "r2": 0.6737286274299159,
+        "wape": 0.3544343085110746
+      }
+    },
+    "gbt": {
+      "train": {
+        "rows": 4367356,
+        "rmse": 0.15562336367457716,
+        "mae": 0.07468895005138822,
+        "r2": 0.6644977563724604,
+        "wape": 0.36480849292858847
+      },
+      "validation": {
+        "rows": 730280,
+        "rmse": 0.15327455623469396,
+        "mae": 0.0740693739461587,
+        "r2": 0.6404829891592936,
+        "wape": 0.36791260001216497
+      },
+      "test": {
+        "rows": 1062982,
+        "rmse": 0.16949947492352957,
+        "mae": 0.08104831245522492,
+        "r2": 0.6788590925145165,
+        "wape": 0.35588520971516097
+      }
+    }
+  },
+  "comparison_vs_v1": {
+    "baseline_lag1": {
+      "v1_rmse": 0.19733484844854127,
+      "v2_rmse": 0.19729790772769976,
+      "delta_rmse": -3.694072084151068e-05,
+      "v1_mae": 0.08559797865535343,
+      "v2_mae": 0.08558817927991778,
+      "v1_r2": 0.5647511918057619,
+      "v2_r2": 0.5648851802082152
+    },
+    "baseline_lag48": {
+      "v1_rmse": 0.2718258706761798,
+      "v2_rmse": 0.27157082748440575,
+      "delta_rmse": -0.00025504319177405144,
+      "v1_mae": 0.1284127995863448,
+      "v2_mae": 0.1282802888814791,
+      "v1_r2": 0.17413018505465938,
+      "v2_r2": 0.17549231248085395
+    },
+    "linear_regression": {
+      "v1_rmse": 0.17348533066352798,
+      "v2_rmse": 0.173197150434818,
+      "delta_rmse": -0.0002881802287099666,
+      "v1_mae": 0.08482471731786116,
+      "v2_mae": 0.08469527545284568,
+      "v1_r2": 0.6636003509621813,
+      "v2_r2": 0.6646947134482208
+    },
+    "random_forest": {
+      "v1_rmse": 0.1716123195915692,
+      "v2_rmse": 0.17084805029297756,
+      "delta_rmse": -0.0007642692985916355,
+      "v1_mae": 0.08104402871993895,
+      "v2_mae": 0.08071788823156988,
+      "v1_r2": 0.6708249269694309,
+      "v2_r2": 0.6737286274299159
+    },
+    "gbt": {
+      "v1_rmse": 0.16999937337585316,
+      "v2_rmse": 0.16949947492352957,
+      "delta_rmse": -0.0004998984523235939,
+      "v1_mae": 0.08117079027218292,
+      "v2_mae": 0.08104831245522492,
+      "v1_r2": 0.6769835359538217,
+      "v2_r2": 0.6788590925145165
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "lag_1_imp",
+      "importance": 0.685431021630591
+    },
+    {
+      "feature": "slot_london",
+      "importance": 0.05722939844773865
+    },
+    {
+      "feature": "lag_336_imp",
+      "importance": 0.05397298501751067
+    },
+    {
+      "feature": "rolling_mean_48_imp",
+      "importance": 0.05373191694930165
+    },
+    {
+      "feature": "lag_48_imp",
+      "importance": 0.05181620738572508
+    },
+    {
+      "feature": "lag_2_imp",
+      "importance": 0.02319029104583858
+    },
+    {
+      "feature": "household_past_mean_kwh_imp",
+      "importance": 0.02138100762998027
+    },
+    {
+      "feature": "rolling_mean_4_imp",
+      "importance": 0.020459192106947858
+    },
+    {
+      "feature": "hour_london",
+      "importance": 0.01539721584709748
+    },
+    {
+      "feature": "month_num",
+      "importance": 0.005102414281079745
+    },
+    {
+      "feature": "tariff_ohe_Std",
+      "importance": 0.003908895415120071
+    },
+    {
+      "feature": "period_ohe_night",
+      "importance": 0.0026232668832104136
+    },
+    {
+      "feature": "period_ohe_morning",
+      "importance": 0.002110293320052174
+    },
+    {
+      "feature": "day_of_week_london",
+      "importance": 0.0019744987794341556
+    },
+    {
+      "feature": "period_ohe_afternoon",
+      "importance": 0.0012259990664990979
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.000445396193872833
+    },
+    {
+      "feature": "tariff_ohe_ToU",
+      "importance": 0.0
+    },
+    {
+      "feature": "tariff_ohe___unknown",
+      "importance": 0.0
+    },
+    {
+      "feature": "period_ohe_evening",
+      "importance": 0.0
+    },
+    {
+      "feature": "period_ohe___unknown",
+      "importance": 0.0
+    }
+  ],
+  "test_error_analysis": {
+    "by_tariff": [
+      {
+        "tariff": "Std",
+        "rows": 845469,
+        "mean_actual_kwh": 0.23012435110169183,
+        "mae": 0.08262147669271107,
+        "rmse": 0.17288386576708972,
+        "wape": 0.3590296998000037
+      },
+      {
+        "tariff": "ToU",
+        "rows": 217513,
+        "mean_actual_kwh": 0.21845854271055246,
+        "mae": 0.0749334522183491,
+        "rmse": 0.1556470271888811,
+        "wape": 0.3430099427040145
+      }
+    ],
+    "by_month": [
+      {
+        "month": "2013-12",
+        "rows": 371814,
+        "mean_actual_kwh": 0.23111451425067223,
+        "mae": 0.0814854390174653,
+        "rmse": 0.1685348670305193
+      },
+      {
+        "month": "2014-01",
+        "rows": 369843,
+        "mean_actual_kwh": 0.22854208677060397,
+        "mae": 0.08072605222221528,
+        "rmse": 0.16981923672295704
+      },
+      {
+        "month": "2014-02",
+        "rows": 321325,
+        "mean_actual_kwh": 0.22290290205586322,
+        "mae": 0.08091342072798327,
+        "rmse": 0.17024245393140747
+      }
+    ]
+  }
+}

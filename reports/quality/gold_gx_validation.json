@@ -1,0 +1,1939 @@
+{
+  "gx_version": "1.25.0",
+  "global_status": "PASS",
+  "duration_sec": 209.0,
+  "silver_references": {
+    "batch": {
+      "measures": 167811461,
+      "sum_kwh": 35539823.30639596
+    },
+    "stream": {
+      "measures": 483614,
+      "sum_kwh": 103663.75799229773
+    }
+  },
+  "validations": [
+    {
+      "lane": "batch",
+      "table": "daily_consumption",
+      "total_rules": 19,
+      "passed_rules": 19,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 829,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "reading_date",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_unique",
+          "column": "reading_date",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "reading_date",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DateType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 167811461.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 35539823.30638526,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_households",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_distinct_slots",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_match_regex",
+          "column": "reading_date_str",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "date_range_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "partial_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 829
+        }
+      ]
+    },
+    {
+      "lane": "batch",
+      "table": "monthly_consumption",
+      "total_rules": 20,
+      "passed_rules": 20,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 28,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_unique",
+          "column": "month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "month",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "StringType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_match_regex",
+          "column": "month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 167811461.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 35539823.306384675,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_households",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_days_present",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "expected_days_in_month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "expected_slots_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "partial_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 28
+        }
+      ]
+    },
+    {
+      "lane": "batch",
+      "table": "household_consumption",
+      "total_rules": 20,
+      "passed_rules": 20,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 5561,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_compound_columns_to_be_unique",
+          "column": [
+            "lcl_id",
+            "tariff"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_pair_values_a_to_be_greater_than_b",
+          "column": [
+            "last_ts",
+            "first_ts"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "lcl_id",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "lcl_id",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "StringType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_match_regex",
+          "column": "lcl_id",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 167811461.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 35539823.30638514,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "max_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "completeness_pct",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 5561
+        }
+      ]
+    },
+    {
+      "lane": "batch",
+      "table": "tariff_analysis",
+      "total_rules": 19,
+      "passed_rules": 19,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 2,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 2,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_pair_values_a_to_be_greater_than_b",
+          "column": [
+            "n_measures",
+            "n_households"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_unique",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "StringType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 167811461.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 35539823.306385204,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_households",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_household",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        }
+      ]
+    },
+    {
+      "lane": "batch",
+      "table": "hourly_peak_indicators",
+      "total_rules": 24,
+      "passed_rules": 24,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 336,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_compound_columns_to_be_unique",
+          "column": [
+            "hour_london",
+            "day_of_week_london",
+            "tariff"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "hour_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "hour_london",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "IntegerType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "hour_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "day_of_week_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "day_of_week_london",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "IntegerType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "day_of_week_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 167811461.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 35539823.30638518,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "share_of_tariff_kwh_pct",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "peak_kwh_share_in_tariff_pct",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "weekend_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "peak_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 336
+        }
+      ]
+    },
+    {
+      "lane": "stream",
+      "table": "daily_consumption",
+      "total_rules": 19,
+      "passed_rules": 19,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 3,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "reading_date",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_unique",
+          "column": "reading_date",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "reading_date",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DateType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 483614.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 103663.7579922993,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_households",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_distinct_slots",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_match_regex",
+          "column": "reading_date_str",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "date_range_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "partial_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 3
+        }
+      ]
+    },
+    {
+      "lane": "stream",
+      "table": "monthly_consumption",
+      "total_rules": 20,
+      "passed_rules": 20,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 1,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_unique",
+          "column": "month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "month",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "StringType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_match_regex",
+          "column": "month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 483614.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 103663.75799229773,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_households",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_days_present",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "expected_days_in_month",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "expected_slots_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "partial_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 1
+        }
+      ]
+    },
+    {
+      "lane": "stream",
+      "table": "household_consumption",
+      "total_rules": 20,
+      "passed_rules": 20,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 4994,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_compound_columns_to_be_unique",
+          "column": [
+            "lcl_id",
+            "tariff"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_pair_values_a_to_be_greater_than_b",
+          "column": [
+            "last_ts",
+            "first_ts"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "lcl_id",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "lcl_id",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "StringType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_match_regex",
+          "column": "lcl_id",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 483614.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 103663.75799229956,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "max_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "completeness_pct",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 4994
+        }
+      ]
+    },
+    {
+      "lane": "stream",
+      "table": "tariff_analysis",
+      "total_rules": 19,
+      "passed_rules": 19,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 2,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 2,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_pair_values_a_to_be_greater_than_b",
+          "column": [
+            "n_measures",
+            "n_households"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_unique",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "StringType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 483614.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 103663.75799229967,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_households",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_household",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 2
+        }
+      ]
+    },
+    {
+      "lane": "stream",
+      "table": "hourly_peak_indicators",
+      "total_rules": 24,
+      "passed_rules": 24,
+      "failed_rules": 0,
+      "status": "PASS",
+      "rules": [
+        {
+          "expectation": "expect_table_row_count_to_be_between",
+          "column": null,
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 98,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_compound_columns_to_be_unique",
+          "column": [
+            "hour_london",
+            "day_of_week_london",
+            "tariff"
+          ],
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "hour_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "hour_london",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "IntegerType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "hour_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "day_of_week_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "day_of_week_london",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "IntegerType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "day_of_week_london",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_not_be_null",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "tariff",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "LongType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "n_measures",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 483614.0,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_sum_to_be_between",
+          "column": "total_kwh",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": 103663.7579923,
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_of_type",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": null,
+          "observed_value": "DoubleType",
+          "element_count": null
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_kwh_per_measure",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "avg_formula_err",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "data_source",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "share_of_tariff_kwh_pct",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_between",
+          "column": "peak_kwh_share_in_tariff_pct",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "weekend_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        },
+        {
+          "expectation": "expect_column_values_to_be_in_set",
+          "column": "peak_ok",
+          "success": true,
+          "unexpected_count": 0,
+          "observed_value": null,
+          "element_count": 98
+        }
+      ]
+    }
+  ],
+  "negative_test": {
+    "total_rules": 19,
+    "passed_rules": 9,
+    "failed_rules": 10,
+    "status": "FAIL",
+    "rules": [
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": null,
+        "success": true,
+        "unexpected_count": null,
+        "observed_value": 4,
+        "element_count": null
+      },
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": null,
+        "success": false,
+        "unexpected_count": null,
+        "observed_value": 4,
+        "element_count": null
+      },
+      {
+        "expectation": "expect_column_pair_values_a_to_be_greater_than_b",
+        "column": [
+          "n_measures",
+          "n_households"
+        ],
+        "success": false,
+        "unexpected_count": 1,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "tariff",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "tariff",
+        "success": false,
+        "unexpected_count": 2,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_be_of_type",
+        "column": "tariff",
+        "success": true,
+        "unexpected_count": null,
+        "observed_value": "StringType",
+        "element_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "tariff",
+        "success": false,
+        "unexpected_count": 1,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_be_of_type",
+        "column": "n_measures",
+        "success": true,
+        "unexpected_count": null,
+        "observed_value": "LongType",
+        "element_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "n_measures",
+        "success": false,
+        "unexpected_count": 1,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_sum_to_be_between",
+        "column": "n_measures",
+        "success": false,
+        "unexpected_count": null,
+        "observed_value": 867810.0,
+        "element_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_of_type",
+        "column": "total_kwh",
+        "success": true,
+        "unexpected_count": null,
+        "observed_value": "DoubleType",
+        "element_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "total_kwh",
+        "success": false,
+        "unexpected_count": 1,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_sum_to_be_between",
+        "column": "total_kwh",
+        "success": false,
+        "unexpected_count": null,
+        "observed_value": 187119.57398729934,
+        "element_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_of_type",
+        "column": "avg_kwh_per_measure",
+        "success": true,
+        "unexpected_count": null,
+        "observed_value": "DoubleType",
+        "element_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "avg_kwh_per_measure",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "avg_formula_err",
+        "success": false,
+        "unexpected_count": 1,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "data_source",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "n_households",
+        "success": true,
+        "unexpected_count": 0,
+        "observed_value": null,
+        "element_count": 4
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "avg_kwh_per_household",
+        "success": false,
+        "unexpected_count": 1,
+        "observed_value": null,
+        "element_count": 4
+      }
+    ],
+    "simulation_result": "ECHEC_DETECTE_ATTENDU"
+  }
+}

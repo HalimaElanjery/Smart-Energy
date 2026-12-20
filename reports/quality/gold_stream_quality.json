@@ -1,0 +1,219 @@
+{
+  "silver_stream_reference": {
+    "rows": 483614,
+    "distinct_households": 4994,
+    "sum_kwh": 103663.75799229994,
+    "min_ts": "2014-02-26 00:00:00",
+    "max_ts": "2014-02-28 00:00:00"
+  },
+  "abs_tol_float": 1e-06,
+  "rel_tol_float": 1e-09,
+  "all_checks_ok": true,
+  "tables": {
+    "daily_consumption": {
+      "keys": [
+        "reading_date"
+      ],
+      "row_count": 3,
+      "distinct_keys": 3,
+      "duplicate_keys": 0,
+      "null_keys": {
+        "reading_date": 0
+      },
+      "sum_measures": 483614,
+      "sum_kwh": 103663.7579922993,
+      "kwh_diff_vs_silver": 6.402842700481415e-10,
+      "max_avg_formula_error": 0.0,
+      "business_crc32_sum": 7748481064,
+      "schema_matches_gold_batch": true,
+      "checks": {
+        "row_count_positive": true,
+        "unique_natural_key": true,
+        "no_null_keys": true,
+        "no_negative_kwh": true,
+        "sum_measures_matches_silver": true,
+        "sum_kwh_matches_silver": true,
+        "avg_formula_exact": true,
+        "schema_matches_gold_batch": true,
+        "data_source_is_replay_simulation": true
+      },
+      "ok": true,
+      "dates": [
+        {
+          "date": "2014-02-26",
+          "n_households": 4993,
+          "n_measures": 239228,
+          "total_kwh": 50943.30599459994,
+          "n_distinct_slots": 48,
+          "is_partial_period": false
+        },
+        {
+          "date": "2014-02-27",
+          "n_households": 4990,
+          "n_measures": 239399,
+          "total_kwh": 51678.18599779936,
+          "n_distinct_slots": 48,
+          "is_partial_period": false
+        },
+        {
+          "date": "2014-02-28",
+          "n_households": 4987,
+          "n_measures": 4987,
+          "total_kwh": 1042.2659998999998,
+          "n_distinct_slots": 1,
+          "is_partial_period": true
+        }
+      ]
+    },
+    "monthly_consumption": {
+      "keys": [
+        "month"
+      ],
+      "row_count": 1,
+      "distinct_keys": 1,
+      "duplicate_keys": 0,
+      "null_keys": {
+        "month": 0
+      },
+      "sum_measures": 483614,
+      "sum_kwh": 103663.75799229773,
+      "kwh_diff_vs_silver": 2.2118911147117615e-09,
+      "max_avg_formula_error": 0.0,
+      "business_crc32_sum": 1129814771,
+      "schema_matches_gold_batch": true,
+      "checks": {
+        "row_count_positive": true,
+        "unique_natural_key": true,
+        "no_null_keys": true,
+        "no_negative_kwh": true,
+        "sum_measures_matches_silver": true,
+        "sum_kwh_matches_silver": true,
+        "avg_formula_exact": true,
+        "schema_matches_gold_batch": true,
+        "data_source_is_replay_simulation": true
+      },
+      "ok": true,
+      "month": {
+        "month": "2014-02",
+        "n_households": 4994,
+        "n_measures": 483614,
+        "total_kwh": 103663.75799229773,
+        "n_days_present": 3,
+        "n_distinct_slots": 97,
+        "is_partial_period": true
+      }
+    },
+    "household_consumption": {
+      "keys": [
+        "lcl_id",
+        "tariff"
+      ],
+      "row_count": 4994,
+      "distinct_keys": 4994,
+      "duplicate_keys": 0,
+      "null_keys": {
+        "lcl_id": 0,
+        "tariff": 0
+      },
+      "sum_measures": 483614,
+      "sum_kwh": 103663.75799229956,
+      "kwh_diff_vs_silver": 3.7834979593753815e-10,
+      "max_avg_formula_error": 0.0,
+      "business_crc32_sum": 10645236667245,
+      "schema_matches_gold_batch": true,
+      "checks": {
+        "row_count_positive": true,
+        "unique_natural_key": true,
+        "no_null_keys": true,
+        "no_negative_kwh": true,
+        "sum_measures_matches_silver": true,
+        "sum_kwh_matches_silver": true,
+        "avg_formula_exact": true,
+        "schema_matches_gold_batch": true,
+        "data_source_is_replay_simulation": true
+      },
+      "ok": true
+    },
+    "tariff_analysis": {
+      "keys": [
+        "tariff"
+      ],
+      "row_count": 2,
+      "distinct_keys": 2,
+      "duplicate_keys": 0,
+      "null_keys": {
+        "tariff": 0
+      },
+      "sum_measures": 483614,
+      "sum_kwh": 103663.75799229967,
+      "kwh_diff_vs_silver": 2.764863893389702e-10,
+      "max_avg_formula_error": 0.0,
+      "business_crc32_sum": 2618967725,
+      "schema_matches_gold_batch": true,
+      "checks": {
+        "row_count_positive": true,
+        "unique_natural_key": true,
+        "no_null_keys": true,
+        "no_negative_kwh": true,
+        "sum_measures_matches_silver": true,
+        "sum_kwh_matches_silver": true,
+        "avg_formula_exact": true,
+        "schema_matches_gold_batch": true,
+        "data_source_is_replay_simulation": true
+      },
+      "ok": true,
+      "tariffs": [
+        {
+          "tariff": "Std",
+          "n_households": 3966,
+          "n_measures": 384201,
+          "total_kwh": 83465.81599499966,
+          "avg_kwh_per_measure": 0.21724518154559636,
+          "avg_kwh_per_household": 21.04533938350975
+        },
+        {
+          "tariff": "ToU",
+          "n_households": 1028,
+          "n_measures": 99413,
+          "total_kwh": 20197.941997300008,
+          "avg_kwh_per_measure": 0.20317203984690138,
+          "avg_kwh_per_household": 19.647803499319075
+        }
+      ]
+    },
+    "hourly_peak_indicators": {
+      "keys": [
+        "hour_london",
+        "day_of_week_london",
+        "tariff"
+      ],
+      "row_count": 98,
+      "distinct_keys": 98,
+      "duplicate_keys": 0,
+      "null_keys": {
+        "hour_london": 0,
+        "day_of_week_london": 0,
+        "tariff": 0
+      },
+      "sum_measures": 483614,
+      "sum_kwh": 103663.7579923,
+      "kwh_diff_vs_silver": 5.820766091346741e-11,
+      "max_avg_formula_error": 0.0,
+      "business_crc32_sum": 209010645280,
+      "schema_matches_gold_batch": true,
+      "checks": {
+        "row_count_positive": true,
+        "unique_natural_key": true,
+        "no_null_keys": true,
+        "no_negative_kwh": true,
+        "sum_measures_matches_silver": true,
+        "sum_kwh_matches_silver": true,
+        "avg_formula_exact": true,
+        "schema_matches_gold_batch": true,
+        "data_source_is_replay_simulation": true
+      },
+      "ok": true
+    }
+  },
+  "duration_sec": 146.5
+}

@@ -1,0 +1,139 @@
+# Airflow 2.10.5, separe de la pile d'ingestion.
+# Le reseau smart-energy_default est deja cree par docker-compose.ingestion.yml.
+# Ce fichier le rejoint sans le modifier.
+# PostgreSQL d'Airflow porte le nom airflow-postgres, comme dans .env.airflow.
+# Le micro-runner Windows reste sur 127.0.0.1:8090.
+
+name: smart-energy-airflow
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.10.5-python3.11
+  env_file:
+    - .env.airflow.runtime
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+    AIRFLOW__WEBSERVER__WORKERS: "2"
+    AIRFLOW__LOGGING__LOGGING_LEVEL: INFO
+    AIRFLOW_UID: "50000"
+    AIRFLOW_RUNNER_URL: http://host.docker.internal:8090
+    MLFLOW_DB_PATH: /opt/airflow/ro/mlflow.db
+    SE_RO_ROOT: /opt/airflow/ro
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - ./dags:/opt/airflow/dags:ro
+    - ./logs/airflow:/opt/airflow/logs
+    - ./mlflow.db:/opt/airflow/ro/mlflow.db:ro
+    - ./data/checkpoints:/opt/airflow/ro/checkpoints:ro
+    - ./data/lakehouse/bronze/readings:/opt/airflow/ro/bronze_batch:ro
+    - ./data/lakehouse/bronze/readings_stream:/opt/airflow/ro/bronze_stream:ro
+    - ./data/lakehouse/silver/readings:/opt/airflow/ro/silver_batch:ro
+    - ./data/lakehouse/silver/readings_stream:/opt/airflow/ro/silver_stream:ro
+    - ./data/lakehouse/gold:/opt/airflow/ro/gold:ro
+  user: "0:0"
+  networks:
+    - default
+
+services:
+  airflow-postgres:
+    image: postgres:16
+    container_name: se-airflow-postgres
+    env_file:
+      - .env.airflow.postgres
+    command: ["postgres", "-c", "max_connections=40", "-c", "shared_buffers=64MB"]
+    volumes:
+      - airflow_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    mem_limit: 256m
+    memswap_limit: 256m
+    restart: unless-stopped
+    networks:
+      - default
+
+  airflow-init:
+    <<: *airflow-common
+    container_name: se-airflow-init
+    entrypoint: /bin/bash
+    env_file:
+      - .env.airflow
+    command:
+      - -c
+      - |
+        set -euo pipefail
+        mkdir -p /opt/airflow/logs /opt/airflow/dags
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+    mem_limit: 768m
+    memswap_limit: 768m
+    restart: "no"
+    depends_on:
+      airflow-postgres:
+        condition: service_healthy
+
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: se-airflow-webserver
+    command: webserver
+    environment:
+      <<: *airflow-env
+      AIRFLOW_RUNNER_TOKEN: ${AIRFLOW_RUNNER_TOKEN:?}
+    ports:
+      - "127.0.0.1:8085:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 16
+      start_period: 40s
+    mem_limit: 1g
+    memswap_limit: 1g
+    restart: unless-stopped
+    depends_on:
+      airflow-postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: se-airflow-scheduler
+    command: scheduler
+    environment:
+      <<: *airflow-env
+      AIRFLOW_RUNNER_TOKEN: ${AIRFLOW_RUNNER_TOKEN:?}
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 16
+      start_period: 40s
+    mem_limit: 768m
+    memswap_limit: 768m
+    restart: unless-stopped
+    depends_on:
+      airflow-postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+networks:
+  default:
+    name: smart-energy_default
+    external: true
+
+volumes:
+  airflow_pg_data:
+    name: smart-energy-airflow-pg

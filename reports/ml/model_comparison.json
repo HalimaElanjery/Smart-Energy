@@ -1,0 +1,571 @@
+{
+  "evaluated_at_utc": "2026-12-17T23:47:30Z",
+  "duration_sec": 1048.5,
+  "dataset": {
+    "n_households_selected": 250,
+    "sample_strategy": "deterministic_stratified_Std_ToU_active_2012-10_to_2014-02",
+    "periods": {
+      "train": "2012-10-01 00:00:00 -> 2013-09-30 23:30:00",
+      "validation": "2013-10-01 00:00:00 -> 2013-11-30 23:30:00",
+      "test": "2013-12-01 00:00:00 -> 2014-02-28 00:00:00"
+    },
+    "splits": {
+      "train": {
+        "rows": 4367926,
+        "households": 250,
+        "min_ts": "2012-10-01 01:00:00",
+        "max_ts": "2013-10-01 00:30:00",
+        "mean_kwh": 0.20473580481683976,
+        "std_kwh": 0.2686792760174267,
+        "tariffs": {
+          "ToU": {
+            "rows": 892080,
+            "households": 51
+          },
+          "Std": {
+            "rows": 3475846,
+            "households": 199
+          }
+        },
+        "lag_null_counts": {
+          "lag_1": 24,
+          "lag_2": 48,
+          "lag_48": 1152,
+          "lag_336": 8844,
+          "rolling_mean_4": 24,
+          "rolling_mean_48": 24,
+          "household_past_mean_kwh": 24,
+          "prev_ts_diff_min": 24
+        }
+      },
+      "validation": {
+        "rows": 730405,
+        "households": 250,
+        "min_ts": "2013-10-01 01:00:00",
+        "max_ts": "2013-12-01 00:30:00",
+        "mean_kwh": 0.20131564953224582,
+        "std_kwh": 0.25562196697580836,
+        "tariffs": {
+          "ToU": {
+            "rows": 148790,
+            "households": 51
+          },
+          "Std": {
+            "rows": 581615,
+            "households": 199
+          }
+        },
+        "lag_null_counts": {
+          "lag_1": 0,
+          "lag_2": 0,
+          "lag_48": 0,
+          "lag_336": 0,
+          "rolling_mean_4": 0,
+          "rolling_mean_48": 0,
+          "household_past_mean_kwh": 0,
+          "prev_ts_diff_min": 0
+        }
+      },
+      "test": {
+        "rows": 1063160,
+        "households": 250,
+        "min_ts": "2013-12-01 01:00:00",
+        "max_ts": "2014-02-28 00:00:00",
+        "mean_kwh": 0.2277393393300161,
+        "std_kwh": 0.29911293577720777,
+        "tariffs": {
+          "ToU": {
+            "rows": 217549,
+            "households": 51
+          },
+          "Std": {
+            "rows": 845611,
+            "households": 199
+          }
+        },
+        "lag_null_counts": {
+          "lag_1": 0,
+          "lag_2": 0,
+          "lag_48": 0,
+          "lag_336": 0,
+          "rolling_mean_4": 0,
+          "rolling_mean_48": 0,
+          "household_past_mean_kwh": 0,
+          "prev_ts_diff_min": 0
+        }
+      }
+    }
+  },
+  "best_model_on_validation": "gbt",
+  "metrics": {
+    "baseline_lag1": {
+      "train": {
+        "rows": 4367902,
+        "rmse": 0.18281863925889524,
+        "mae": 0.07975824595057711,
+        "r2": 0.5370078527397331,
+        "wape": 0.38956730907179693
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.1788786869044928,
+        "mae": 0.07886390563730288,
+        "r2": 0.5103097621864356,
+        "wape": 0.3917425486818389
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.19733484844854127,
+        "mae": 0.08559797865535343,
+        "r2": 0.5647511918057619,
+        "wape": 0.37585943169578656
+      }
+    },
+    "baseline_lag48": {
+      "train": {
+        "rows": 4366774,
+        "rmse": 0.24497705755085594,
+        "mae": 0.11515271318847378,
+        "r2": 0.16871800244461232,
+        "wape": 0.5624477858537735
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.24274132753271344,
+        "mae": 0.11576802184502445,
+        "r2": 0.09823848788218126,
+        "wape": 0.5750572402791753
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.2718258706761798,
+        "mae": 0.1284127995863448,
+        "r2": 0.17413018505465938,
+        "wape": 0.5638586638747679
+      }
+    },
+    "linear_regression": {
+      "train": {
+        "rows": 4367926,
+        "rmse": 0.15936130488532987,
+        "mae": 0.07786796103653401,
+        "r2": 0.648198639168243,
+        "wape": 0.38033387030761506,
+        "rmse_clipped_nonneg": 0.1593595929215721,
+        "mae_clipped_nonneg": 0.07784752611376915
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.15630690565155947,
+        "mae": 0.07684869424134674,
+        "r2": 0.6260955954772798,
+        "wape": 0.3817323413251907,
+        "rmse_clipped_nonneg": 0.15630557187592853,
+        "mae_clipped_nonneg": 0.07683456435663426
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.17348533066352798,
+        "mae": 0.08482471731786116,
+        "r2": 0.6636003509621813,
+        "wape": 0.3724640528395594,
+        "rmse_clipped_nonneg": 0.17348290373052663,
+        "mae_clipped_nonneg": 0.08479046986468361
+      }
+    },
+    "random_forest": {
+      "train": {
+        "rows": 4367926,
+        "rmse": 0.15721093065119943,
+        "mae": 0.07463548143467597,
+        "r2": 0.6576287898319356,
+        "wape": 0.36454532953552177,
+        "rmse_clipped_nonneg": 0.15721093065119943,
+        "mae_clipped_nonneg": 0.07463548143467597
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.1543464043502565,
+        "mae": 0.07379066806171122,
+        "r2": 0.6354162705889019,
+        "wape": 0.36654213536385205,
+        "rmse_clipped_nonneg": 0.1543464043502565,
+        "mae_clipped_nonneg": 0.07379066806171122
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.1716123195915692,
+        "mae": 0.08104402871993895,
+        "r2": 0.6708249269694309,
+        "wape": 0.35586310629670653,
+        "rmse_clipped_nonneg": 0.1716123195915692,
+        "mae_clipped_nonneg": 0.08104402871993895
+      }
+    },
+    "gbt": {
+      "train": {
+        "rows": 4367926,
+        "rmse": 0.1561775132592121,
+        "mae": 0.07482011672873626,
+        "r2": 0.6621151124890676,
+        "wape": 0.3654471517362134,
+        "rmse_clipped_nonneg": 0.1561772177573465,
+        "mae_clipped_nonneg": 0.07481938679901705
+      },
+      "validation": {
+        "rows": 730405,
+        "rmse": 0.15365942661181198,
+        "mae": 0.07417921553488577,
+        "r2": 0.6386544868713218,
+        "wape": 0.36847217644151953,
+        "rmse_clipped_nonneg": 0.1536594158851421,
+        "mae_clipped_nonneg": 0.07417919493350715
+      },
+      "test": {
+        "rows": 1063160,
+        "rmse": 0.16999937337585316,
+        "mae": 0.08117079027218292,
+        "r2": 0.6769835359538217,
+        "wape": 0.3564197143584358,
+        "rmse_clipped_nonneg": 0.16999917574266615,
+        "mae_clipped_nonneg": 0.08117002315147923
+      }
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "lag_1_imp",
+      "importance": 0.6896900633472727
+    },
+    {
+      "feature": "lag_48_imp",
+      "importance": 0.06048736659290633
+    },
+    {
+      "feature": "rolling_mean_48_imp",
+      "importance": 0.05376004368235705
+    },
+    {
+      "feature": "lag_336_imp",
+      "importance": 0.0478138064781852
+    },
+    {
+      "feature": "slot_london",
+      "importance": 0.039320400089453596
+    },
+    {
+      "feature": "hour_london",
+      "importance": 0.02845498067013512
+    },
+    {
+      "feature": "household_past_mean_kwh_imp",
+      "importance": 0.022489951615029664
+    },
+    {
+      "feature": "lag_2_imp",
+      "importance": 0.02221463257695663
+    },
+    {
+      "feature": "rolling_mean_4_imp",
+      "importance": 0.02138079391030195
+    },
+    {
+      "feature": "month_num",
+      "importance": 0.006428420812939183
+    },
+    {
+      "feature": "tariff_ohe_Std",
+      "importance": 0.0030455019110705076
+    },
+    {
+      "feature": "period_ohe_morning",
+      "importance": 0.00223383277976915
+    },
+    {
+      "feature": "day_of_week_london",
+      "importance": 0.001693156925545156
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0006085063407711231
+    },
+    {
+      "feature": "period_ohe_evening",
+      "importance": 0.00019189713591375205
+    },
+    {
+      "feature": "period_ohe_afternoon",
+      "importance": 0.00018245792202303658
+    },
+    {
+      "feature": "period_ohe_night",
+      "importance": 4.187209369961724e-06
+    },
+    {
+      "feature": "prev_ts_diff_min_imp",
+      "importance": 0.0
+    },
+    {
+      "feature": "tariff_ohe_ToU",
+      "importance": 0.0
+    },
+    {
+      "feature": "tariff_ohe___unknown",
+      "importance": 0.0
+    },
+    {
+      "feature": "period_ohe___unknown",
+      "importance": 0.0
+    }
+  ],
+  "test_error_analysis": {
+    "by_tariff": [
+      {
+        "tariff": "Std",
+        "rows": 845611,
+        "mean_actual_kwh": 0.23012089246899137,
+        "mae": 0.08275409215307836,
+        "rmse": 0.1733977472005804,
+        "wape": 0.3596113819358206
+      },
+      {
+        "tariff": "ToU",
+        "rows": 217549,
+        "mean_actual_kwh": 0.2184822637681644,
+        "mae": 0.07501651014768666,
+        "rmse": 0.1560887581021069,
+        "wape": 0.3433528601080776
+      }
+    ],
+    "by_hour_london": [
+      {
+        "hour_london": 0,
+        "rows": 44545,
+        "mean_actual_kwh": 0.19405922101470402,
+        "mae": 0.05865341389381952,
+        "rmse": 0.1292368101514523
+      },
+      {
+        "hour_london": 1,
+        "rows": 44295,
+        "mean_actual_kwh": 0.15289730219889336,
+        "mae": 0.04525365186501424,
+        "rmse": 0.09982538444824642
+      },
+      {
+        "hour_london": 2,
+        "rows": 44293,
+        "mean_actual_kwh": 0.1246454518704986,
+        "mae": 0.03458205402326264,
+        "rmse": 0.07958364432581043
+      },
+      {
+        "hour_london": 3,
+        "rows": 44296,
+        "mean_actual_kwh": 0.11293114502212372,
+        "mae": 0.029596301345814428,
+        "rmse": 0.0655857703663413
+      },
+      {
+        "hour_london": 4,
+        "rows": 44296,
+        "mean_actual_kwh": 0.10929429294292915,
+        "mae": 0.028298459047887487,
+        "rmse": 0.06047761271294565
+      },
+      {
+        "hour_london": 5,
+        "rows": 44295,
+        "mean_actual_kwh": 0.11941765434699145,
+        "mae": 0.03571633260684912,
+        "rmse": 0.08322442455682696
+      },
+      {
+        "hour_london": 6,
+        "rows": 44290,
+        "mean_actual_kwh": 0.1443741476653873,
+        "mae": 0.05141760119169902,
+        "rmse": 0.12521672695648964
+      },
+      {
+        "hour_london": 7,
+        "rows": 44293,
+        "mean_actual_kwh": 0.19077479503759023,
+        "mae": 0.07503567567533599,
+        "rmse": 0.1718647010499417
+      },
+      {
+        "hour_london": 8,
+        "rows": 44294,
+        "mean_actual_kwh": 0.2219156770555828,
+        "mae": 0.09357493083751327,
+        "rmse": 0.18448676022653754
+      },
+      {
+        "hour_london": 9,
+        "rows": 44287,
+        "mean_actual_kwh": 0.22933928694425007,
+        "mae": 0.10056400920693861,
+        "rmse": 0.18546627745154962
+      },
+      {
+        "hour_london": 10,
+        "rows": 44277,
+        "mean_actual_kwh": 0.22645798047519056,
+        "mae": 0.09936460992417484,
+        "rmse": 0.18925847799613127
+      },
+      {
+        "hour_london": 11,
+        "rows": 44276,
+        "mean_actual_kwh": 0.22481351075526246,
+        "mae": 0.09812960883039627,
+        "rmse": 0.19448244558437014
+      },
+      {
+        "hour_london": 12,
+        "rows": 44275,
+        "mean_actual_kwh": 0.23175173347035605,
+        "mae": 0.10206896444861718,
+        "rmse": 0.2022993846125912
+      },
+      {
+        "hour_london": 13,
+        "rows": 44269,
+        "mean_actual_kwh": 0.23623269102532204,
+        "mae": 0.10250694886756509,
+        "rmse": 0.1995526363987595
+      },
+      {
+        "hour_london": 14,
+        "rows": 44282,
+        "mean_actual_kwh": 0.22954701686012313,
+        "mae": 0.09554351095968074,
+        "rmse": 0.18427743345485703
+      },
+      {
+        "hour_london": 15,
+        "rows": 44286,
+        "mean_actual_kwh": 0.22712757980625925,
+        "mae": 0.08922547529866835,
+        "rmse": 0.17272214237540043
+      },
+      {
+        "hour_london": 16,
+        "rows": 44288,
+        "mean_actual_kwh": 0.256272556904805,
+        "mae": 0.09754211718133221,
+        "rmse": 0.19047521353577626
+      },
+      {
+        "hour_london": 17,
+        "rows": 44289,
+        "mean_actual_kwh": 0.3132473977511345,
+        "mae": 0.1131003395202999,
+        "rmse": 0.2208037849364155
+      },
+      {
+        "hour_london": 18,
+        "rows": 44293,
+        "mean_actual_kwh": 0.3545769535231302,
+        "mae": 0.11910548495041283,
+        "rmse": 0.22303256536068136
+      },
+      {
+        "hour_london": 19,
+        "rows": 44283,
+        "mean_actual_kwh": 0.36697032723618456,
+        "mae": 0.12157006837772992,
+        "rmse": 0.22436732518405628
+      },
+      {
+        "hour_london": 20,
+        "rows": 44283,
+        "mean_actual_kwh": 0.35210414833457643,
+        "mae": 0.10879585743353248,
+        "rmse": 0.20809072965683478
+      },
+      {
+        "hour_london": 21,
+        "rows": 44282,
+        "mean_actual_kwh": 0.32626938715730963,
+        "mae": 0.09309874314142462,
+        "rmse": 0.18670511608551657
+      },
+      {
+        "hour_london": 22,
+        "rows": 44295,
+        "mean_actual_kwh": 0.2883500620137713,
+        "mae": 0.082243500591934,
+        "rmse": 0.16848316368134367
+      },
+      {
+        "hour_london": 23,
+        "rows": 44298,
+        "mean_actual_kwh": 0.23268084339247766,
+        "mae": 0.07331236502526624,
+        "rmse": 0.14939311552884985
+      }
+    ],
+    "by_month": [
+      {
+        "month": "2013-12",
+        "rows": 371870,
+        "mean_actual_kwh": 0.23111414473202851,
+        "mae": 0.08145995159968532,
+        "rmse": 0.16890355910966065
+      },
+      {
+        "month": "2014-01",
+        "rows": 369927,
+        "mean_actual_kwh": 0.22854383431731254,
+        "mae": 0.08102793451603814,
+        "rmse": 0.17052623502159792
+      },
+      {
+        "month": "2014-02",
+        "rows": 321363,
+        "mean_actual_kwh": 0.2229080634768167,
+        "mae": 0.08100062686956994,
+        "rmse": 0.1706546413202872
+      }
+    ]
+  },
+  "mlflow_spec": {
+    "experiment_name": "smart-energy-kwh-t30m",
+    "data_version": "silver_readings_v22_sample_250hh",
+    "models": {
+      "linear_regression": {
+        "params": {
+          "maxIter": 50,
+          "regParam": 0.01,
+          "elasticNetParam": 0.0,
+          "standardScaler": true
+        },
+        "path": "models\\spark_mllib\\linear_regression"
+      },
+      "random_forest": {
+        "params": {
+          "numTrees": 30,
+          "maxDepth": 8,
+          "maxBins": 64,
+          "minInstancesPerNode": 20,
+          "subsamplingRate": 0.5,
+          "seed": 42
+        },
+        "path": "models\\spark_mllib\\random_forest"
+      },
+      "gbt": {
+        "params": {
+          "maxIter": 25,
+          "maxDepth": 6,
+          "maxBins": 64,
+          "stepSize": 0.1,
+          "subsamplingRate": 0.5,
+          "seed": 42
+        },
+        "path": "models\\spark_mllib\\gbt"
+      }
+    }
+  }
+}

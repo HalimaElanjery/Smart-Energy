@@ -1,0 +1,70 @@
+{
+  "idempotent_all": true,
+  "tables": {
+    "daily_consumption": {
+      "before_rows": 3,
+      "after_rows": 3,
+      "before_distinct_keys": 3,
+      "after_distinct_keys": 3,
+      "after_duplicates": 0,
+      "before_measures": 483614,
+      "after_measures": 483614,
+      "before_sum_kwh": 103663.7579922993,
+      "after_sum_kwh": 103663.7579922993,
+      "same_business_crc32": true,
+      "idempotent": true
+    },
+    "monthly_consumption": {
+      "before_rows": 1,
+      "after_rows": 1,
+      "before_distinct_keys": 1,
+      "after_distinct_keys": 1,
+      "after_duplicates": 0,
+      "before_measures": 483614,
+      "after_measures": 483614,
+      "before_sum_kwh": 103663.75799229773,
+      "after_sum_kwh": 103663.75799229773,
+      "same_business_crc32": true,
+      "idempotent": true
+    },
+    "household_consumption": {
+      "before_rows": 4994,
+      "after_rows": 4994,
+      "before_distinct_keys": 4994,
+      "after_distinct_keys": 4994,
+      "after_duplicates": 0,
+      "before_measures": 483614,
+      "after_measures": 483614,
+      "before_sum_kwh": 103663.75799229956,
+      "after_sum_kwh": 103663.75799229956,
+      "same_business_crc32": true,
+      "idempotent": true
+    },
+    "tariff_analysis": {
+      "before_rows": 2,
+      "after_rows": 2,
+      "before_distinct_keys": 2,
+      "after_distinct_keys": 2,
+      "after_duplicates": 0,
+      "before_measures": 483614,
+      "after_measures": 483614,
+      "before_sum_kwh": 103663.75799229967,
+      "after_sum_kwh": 103663.75799229967,
+      "same_business_crc32": true,
+      "idempotent": true
+    },
+    "hourly_peak_indicators": {
+      "before_rows": 98,
+      "after_rows": 98,
+      "before_distinct_keys": 98,
+      "after_distinct_keys": 98,
+      "after_duplicates": 0,
+      "before_measures": 483614,
+      "after_measures": 483614,
+      "before_sum_kwh": 103663.75799229999,
+      "after_sum_kwh": 103663.7579923,
+      "same_business_crc32": true,
+      "idempotent": true
+    }
+  }
+}
